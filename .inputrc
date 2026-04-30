@@ -1,0 +1,46 @@
+# managed by inputrc-defaults
+# Readline defaults for history prefix search and case-insensitive completion.
+# Link this file to ~/.inputrc or export INPUTRC to point at it.
+
+$include /etc/inputrc
+
+set editing-mode emacs
+set bell-style none
+set completion-ignore-case on
+set completion-map-case on
+set show-all-if-ambiguous on
+set show-all-if-unmodified on
+set menu-complete-display-prefix on
+set colored-stats on
+set colored-completion-prefix on
+set mark-symlinked-directories on
+set skip-completed-text on
+set enable-bracketed-paste on
+set history-preserve-point on
+set page-completions on
+
+# Arrow keys walk the history prefix rather than the whole buffer.
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+"\eOA": history-search-backward
+"\eOB": history-search-forward
+
+# Incremental search stays on the classic chords.
+"\C-r": reverse-search-history
+"\C-s": forward-search-history
+
+# Line editing helpers that survive a terminal without meta keys.
+"\C-a": beginning-of-line
+"\C-e": end-of-line
+"\C-w": unix-word-rubout
+"\ew": copy-region-as-kill
+"\C-t": transpose-chars
+
+$if Bash
+# Reload the bindings after editing this file.
+"\C-x\C-r": re-read-init-file
+# Visible mode indicator for shells that switch to vi mode.
+set show-mode-in-prompt on
+set vi-ins-mode-string \1\e[6 q\2
+set vi-cmd-mode-string \1\e[2 q\2
+$endif
