@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "description": "Named readline profiles shipped with inputrc-defaults.",
+  "default_profile": "history",
+  "profiles": [
+    {
+      "name": "history",
+      "summary": "Arrow keys walk the history prefix instead of the whole buffer.",
+      "bindings": {
+        "\\e[A": "history-search-backward",
+        "\\e[B": "history-search-forward"
+      },
+      "settings": {
+        "completion-ignore-case": "on",
+        "bell-style": "none"
+      }
+    },
+    {
+      "name": "emacs-strict",
+      "summary": "Stock emacs bindings with coloured completion and no bell.",
+      "bindings": {
+        "\\C-r": "reverse-search-history",
+        "\\C-x\\C-r": "re-read-init-file"
+      },
+      "settings": {
+        "editing-mode": "emacs",
+        "colored-stats": "on"
+      }
+    },
+    {
+      "name": "vi-keys",
+      "summary": "Vi command mode with a visible mode indicator.",
+      "bindings": {
+        "\\C-x\\C-v": "vi-editing-mode"
+      },
+      "settings": {
+        "editing-mode": "vi",
+        "show-mode-in-prompt": "on"
+      }
+    }
+  ]
+}
